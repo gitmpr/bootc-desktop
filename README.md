@@ -125,11 +125,22 @@ So the day-to-day workflow for your desktop becomes:
 
 ### Continuous integration
 
-The workflow runs on every push to `main`, nightly at 04:00 UTC to pick up
-Fedora's daily base image rebuild and security updates, on pull requests
-(build only) and on manual dispatch. Each published build is tagged twice:
-`:latest`, which machines track, and a dated `:YYYYMMDD` you can pin or roll
-back to. Old versions are pruned so only the newest 7 remain.
+The workflow runs on every push to `main`, on pull requests (build only) and
+on manual dispatch from the Actions tab. Each published build is tagged
+twice: `:latest`, which machines track, and a dated `:YYYYMMDD` you can pin
+or roll back to. Old versions are pruned so only the newest 7 remain.
+
+For a desktop you actually live on, add a nightly schedule. Fedora rebuilds
+its base images daily, so a scheduled build is how security updates reach
+your machines without you touching the repository:
+
+```yaml
+on:
+  schedule:
+    - cron: "0 4 * * *"
+```
+
+This repository is an experiment, so it only builds on demand.
 
 GitHub-hosted runners and package storage are free for public repositories,
 which matters for a multi-gigabyte image. New ghcr.io packages start private:
@@ -210,7 +221,7 @@ of desktops update from them daily.
 | `files/` | Copied onto `/` in the image; keep image-owned config under `/usr` |
 | `config.example.toml` | User, SSH key and disk size for bootc-image-builder |
 | `scripts/bootc_desktop.py` | Local build, disk image and QEMU helpers |
-| `.github/workflows/build.yml` | Builds nightly and on push, publishes to ghcr.io |
+| `.github/workflows/build.yml` | Builds on push or manual dispatch, publishes to ghcr.io |
 | `.hadolint.yaml` | Containerfile lint settings |
 
 ## Trying it locally
