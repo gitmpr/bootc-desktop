@@ -123,6 +123,19 @@ So the day-to-day workflow for your desktop becomes:
 2. CI builds and publishes the image (`.github/workflows/build.yml`),
 3. every machine tracking that tag picks it up on its next upgrade.
 
+### Continuous integration
+
+The workflow runs on every push to `main`, nightly at 04:00 UTC to pick up
+Fedora's daily base image rebuild and security updates, on pull requests
+(build only) and on manual dispatch. Each published build is tagged twice:
+`:latest`, which machines track, and a dated `:YYYYMMDD` you can pin or roll
+back to. Old versions are pruned so only the newest 7 remain.
+
+GitHub-hosted runners and package storage are free for public repositories,
+which matters for a multi-gigabyte image. New ghcr.io packages start private:
+after the first run, set the package visibility to public once under the
+package settings so machines can pull it without credentials.
+
 `bootc switch` can move a machine to a completely different image, for
 example from a `:testing` tag to `:stable`, or from GNOME to KDE, keeping
 `/var` and `/home` intact.

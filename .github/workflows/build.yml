@@ -37,3 +37,11 @@ jobs:
           echo "${REGISTRY_PASSWORD}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
           podman push "${IMAGE}:latest"
           podman push "${IMAGE}:${DATE_TAG}"
+
+      - name: Delete old image versions
+        if: github.event_name != 'pull_request'
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: bootc-desktop
+          package-type: container
+          min-versions-to-keep: 7

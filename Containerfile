@@ -4,6 +4,9 @@
 ARG BASE_IMAGE=quay.io/fedora/fedora-silverblue:45
 FROM ${BASE_IMAGE}
 
+LABEL org.opencontainers.image.source="https://github.com/gitmpr/bootc-desktop" \
+      org.opencontainers.image.description="Bootable GNOME Wayland desktop built with bootc"
+
 # Extra packages baked into the read-only /usr. GUI apps are better installed
 # as Flatpaks at runtime; put CLI tools and system services here.
 RUN dnf -y install \
