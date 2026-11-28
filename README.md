@@ -142,11 +142,6 @@ on:
 
 This repository is an experiment, so it only builds on demand.
 
-GitHub-hosted runners and package storage are free for public repositories,
-which matters for a multi-gigabyte image. New ghcr.io packages start private:
-after the first run, set the package visibility to public once under the
-package settings so machines can pull it without credentials.
-
 `bootc switch` can move a machine to a completely different image, for
 example from a `:testing` tag to `:stable`, or from GNOME to KDE, keeping
 `/var` and `/home` intact.
