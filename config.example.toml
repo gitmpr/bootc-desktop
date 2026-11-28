@@ -1,0 +1,12 @@
+# bootc-image-builder settings for the generated disk image.
+# Copy to config.toml (git-ignored) and fill in your own user and key.
+
+[[customizations.user]]
+name = "demo"
+password = "changeme"
+key = "ssh-ed25519 AAAA... you@host"
+groups = ["wheel"]
+
+[[customizations.filesystem]]
+mountpoint = "/"
+minsize = "40 GiB"
